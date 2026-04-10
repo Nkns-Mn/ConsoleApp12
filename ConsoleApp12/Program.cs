@@ -6,10 +6,13 @@ using System.Threading.Tasks;
 
 namespace ConsoleApp12
 {
-    //インターフェイス IBillable
+    interface IBillable //インターフェイス IBillableを作成
+    {
+        int CostForDay(int hoursWorked); //メソッド
+    } 
     //抽象クラスEmployee
 
-    internal class Program
+        internal class Program
     {
         //FullTimeEmployee-1時間1250円、8時間超過は1.25倍
         //ContractEmployee-1時間1000円
