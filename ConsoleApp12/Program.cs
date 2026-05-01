@@ -4,27 +4,54 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ConsoleApp12
+namespace ConsoleApp12 //課題【No.32-21】インターフェースと抽象クラス
 {
-    interface IBillable //インターフェイス IBillableを作成
+    public interface IBillable //インターフェイス IBillableを作成
     {
         int CostForDay(int hoursWorked); //メソッド
     }
-    abstract class Employee :IBillable //抽象クラスEmployee
+    public abstract class Employee : IBillable //抽象クラスEmployee
     {
-        abstract int CostForDay(int hoursWorked); 
+        public abstract int CostForDay(int hoursWorked);
     }
-
-    internal class Program //ここでreturn使用？
+    public class FullTimeEmployee : Employee
     {
-        //FullTimeEmployee-1時間1250円、8時間超過は1.25倍
-        //ContractEmployee-1時間1000円
-
-        static void Main(string[] args)
-        
+        public override int CostForDay(int hoursWorked)
         {
-        //日給: 11562円
-        //日給: 9000円
+            if (hoursWorked > 8)
+            {
+                return (1250 * 8) + ((hoursWorked - 8) * 1250 * 5 / 4);
+            }
+            else
+            {
+                return 1250 * hoursWorked;
+            }
+        } //FullTimeEmployee-1時間1250円、8時間超過は1.25倍
+    }
+    public class ContractEmployee : Employee
+    {
+        public override int CostForDay(int hoursWorked)
+        {
+            return 1000 * hoursWorked; //ContractEmployee-1時間1000円
         }
     }
-}
+
+    internal class Program
+        {
+            static void Main(string[] args)
+
+            {
+                List<IBillable> employees = new List<IBillable>();
+                employees.Add(new ContractEmployee());
+                employees.Add(new FullTimeEmployee());
+                foreach (IBillable emp in employees)
+                {
+                    int costForDay = emp.CostForDay(9);
+                    Console.WriteLine($"日給:{costForDay}円");
+                }
+                //日給: 11562円
+                //日給: 9000円
+            }
+        }
+
+    }
