@@ -12,10 +12,19 @@ namespace ConsoleApp12 //課題【No.32-21】インターフェースと抽象�
     }
     public abstract class Employee : IBillable //抽象クラスEmployee
     {
+        public string Id { get; set; }
+        public string Name { get; set; }
+        public Employee(string id, string name)
+        {
+            this.Id = id;
+            this.Name = name;
+        }
         public abstract int CostForDay(int hoursWorked);
     }
     public class FullTimeEmployee : Employee
     {
+        public FullTimeEmployee(string id, string name)
+            : base(id, name) { }
         public override int CostForDay(int hoursWorked)
         {
             if (hoursWorked > 8)
@@ -30,6 +39,8 @@ namespace ConsoleApp12 //課題【No.32-21】インターフェースと抽象�
     }
     public class ContractEmployee : Employee
     {
+        public ContractEmployee(string id, string name)
+            : base(id, name) { }
         public override int CostForDay(int hoursWorked)
         {
             return 1000 * hoursWorked; //ContractEmployee-1時間1000円
@@ -42,8 +53,8 @@ namespace ConsoleApp12 //課題【No.32-21】インターフェースと抽象�
 
             {
                 List<IBillable> employees = new List<IBillable>();
-                employees.Add(new ContractEmployee());
-                employees.Add(new FullTimeEmployee());
+                employees.Add(new ContractEmployee("E001", "山田太郎"));
+                employees.Add(new FullTimeEmployee("C001", "佐藤花子"));
                 foreach (IBillable emp in employees)
                 {
                     int costForDay = emp.CostForDay(9);
